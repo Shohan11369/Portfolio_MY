@@ -87,16 +87,9 @@ export default function HeroSection() {
         overflow: "hidden",
       }}
     >
-      <div style={{ 
-        maxWidth: 1200, 
-        margin: "0 auto", 
-        display: "grid", 
-        gridTemplateColumns: "1fr 1fr", 
-        gap: "2rem", 
-        alignItems: "center" 
-      }}>
-        {/* Left Side: Content ... [Remains unchanged] */}
-        <div>
+      <div className="max-w-[1200px] mx-auto flex flex-col md:grid md:grid-cols-2 gap-8 md:gap-16 items-center">
+        {/* Left Side: Content */}
+        <div className="order-2 md:order-1">
           {/* Badge */}
           <motion.div {...fadeUp(0)} style={{ marginBottom: "1.5rem" }}>
             <span
@@ -181,7 +174,7 @@ export default function HeroSection() {
         </div>
 
         {/* Right Side: Image Slider */}
-        <motion.div {...fadeUp(0.5)} style={{ 
+        <motion.div {...fadeUp(0.5)} className="order-1 md:order-2" style={{ 
           position: "relative",
           width: "300px",
           height: "300px",

@@ -59,7 +59,7 @@ export default function ContactSection() {
         </motion.div>
 
         {/* Two-Column Grid */}
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "3rem", alignItems: "start" }}>
+        <div style={{ display: "grid", gridTemplateColumns: "1fr", gap: "3rem", alignItems: "start" }} className="md:grid-cols-2">
           
           {/* Left: Message Form */}
           <motion.div

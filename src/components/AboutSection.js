@@ -28,7 +28,7 @@ export default function AboutSection() {
   ];
 
   return (
-    <section id="about" className="section">
+    <section id="about" style={{ padding: "4rem 1rem" }}>
       <div style={{ maxWidth: 1000, margin: "0 auto" }}>
         <h2 className="section-title text-emerald-300">About Me</h2>
         

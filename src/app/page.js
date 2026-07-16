@@ -25,11 +25,12 @@ export default function Home() {
           maxWidth: 1200, 
           margin: "0 auto", 
           display: "flex", 
-          flexDirection: "row", 
+          flexDirection: "column", // Default to column for mobile
           gap: "2rem",
-          flexWrap: "wrap",
           alignItems: "stretch"
-        }}>
+        }}
+        className="md:flex-row" // Override to row for desktop
+        >
           <div style={{ flex: 1, minWidth: "300px" }}>
             <ExperienceSection />
           </div>
