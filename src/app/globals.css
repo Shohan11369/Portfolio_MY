@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+/* ─── Design Tokens (High-Contrast Theme) ──────────────── */
+:root {
+  /* Palette: Near-Black, Crisp White */
+  --bg-primary: #0d1224;
+  --bg-card: #1c2642;       /* Slightly lighter dark-blue/grey */
+  --bg-card-hover: #26335a;  /* Slightly lighter on hover */
+
+  /* Gradient: Midnight Glow (Deep Teal to Dark Violet) */
+  --accent-gradient: linear-gradient(135deg, #0d9488 0%, #6d28d9 100%);
+  --accent-color: #0d9488;
+
+  --text-main: #FFFFFF;       /* Crisp White */
+  --text-muted: #a0a0a0;      /* Grey */
+
+  --radius-card: 0.75rem;
+  --radius-btn: 0.5rem;
+  --border-subtle: #333333;
+}
+
+/* ─── Base ──────────────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 70px; /* Accounts for navbar height */
+}
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-main);
+  font-family: 'Segoe UI Emoji', sans-serif;
+}
+
+/* ─── Components ────────────────────────────────────────── */
+.glass-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  padding: 1.5rem;
+  transition: all 0.2s;
+}
+.glass-card:hover {
+  background: var(--bg-card-hover);
+  border-color: #444;
+}
+
+.gradient-text {
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.btn-gradient {
+  background: var(--accent-gradient);
+  color: #FFFFFF;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius-btn);
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.btn-gradient:hover { opacity: 0.9; }
+
+.btn-outline {
+  border: 1px solid var(--accent-color);
+  color: var(--text-main);
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius-btn);
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-outline:hover { background: rgba(139, 92, 246, 0.1); }
