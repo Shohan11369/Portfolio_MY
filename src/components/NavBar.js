@@ -29,6 +29,15 @@ export default function NavBar() {
 
   return (
     <>
+      <style>{`
+        .desktop-nav { display: none !important; }
+        .mobile-nav { display: block !important; }
+        @media (min-width: 768px) {
+          .desktop-nav { display: flex !important; }
+          .mobile-nav { display: none !important; }
+        }
+      `}</style>
+
       <header
         style={{
           position: "fixed", top: 0, left: 0, right: 0, zIndex: 100,
@@ -43,6 +52,7 @@ export default function NavBar() {
           <span style={{ color: "var(--accent-color)" }}>&lt;</span>Shohan<span style={{ color: "var(--accent-color)" }}> /&gt;</span>
         </a>
 
+        {/* Desktop Navigation */}
         <nav className="hidden md:flex" style={{ gap: "1.5rem", flex: 1, justifyContent: "center" }}>
           {mainLinks.map((link) => (
             <a key={link.href} href={link.href} style={{ color: "var(--text-muted)", textDecoration: "none", fontSize: "0.9rem" }}>
@@ -51,13 +61,15 @@ export default function NavBar() {
           ))}
         </nav>
 
+        {/* Desktop Contact Link */}
         <div className="hidden md:flex" style={{ alignItems: "center", gap: "1.5rem" }}>
             <a href={contactLink.href} style={{ color: "var(--text-muted)", textDecoration: "none", fontSize: "0.9rem" }}>
                 {contactLink.label}
             </a>
         </div>
 
-        <button className="block md:hidden" onClick={() => setMenuOpen(!menuOpen)} style={{ background: "none", border: "none", color: "#FFFFFF", fontSize: "1.5rem" }}>
+        {/* Mobile Hamburger Menu */}
+        <button className="md:hidden block" onClick={() => setMenuOpen(!menuOpen)} style={{ background: "none", border: "none", color: "#FFFFFF", fontSize: "1.5rem" }}>
           ☰
         </button>
       </header>

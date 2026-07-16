@@ -28,57 +28,36 @@ export default function AboutSection() {
   ];
 
   return (
-    <section id="about" style={{ padding: "4rem 1rem" }}>
-      <div style={{ maxWidth: 1000, margin: "0 auto" }}>
-        <h2 className="section-title text-emerald-300">About Me</h2>
+    <section id="about" className="py-16 px-4 md:py-24 md:px-6">
+      <div className="max-w-[1000px] mx-auto">
+        <h2 className="text-3xl md:text-4xl font-bold mb-8 text-emerald-300 text-center">About Me</h2>
         
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="glass-card"
-          style={{ padding: "2rem", marginBottom: "2rem" }}
+          className="glass-card p-6 md:p-8 mb-8"
         >
-          <p style={{ color: "var(--text-main)", fontSize: "1.3rem", lineHeight: "1.7" }}>
+          <p className="text-lg md:text-xl text-white leading-relaxed">
             I am a Full Stack Web Developer specializing in React, Next.js, Node.js, Express.js, and MongoDB. I enjoy creating responsive web applications, solving problems, and learning new technologies including AI Engineering and modern cloud tools.
           </p>
         </motion.div>
 
-        <h3 style={{ fontSize: "1.5rem", fontWeight: "700", marginBottom: "1.5rem", textAlign: "center" }}>Skills & Tools</h3>
+        <h3 className="text-xl md:text-2xl font-bold mb-6 text-center">Skills & Tools</h3>
         
         {/* Marquee Effect */}
-        <div style={{ 
-          overflow: "hidden", 
-          padding: "1rem 0", 
-          marginBottom: "2rem"
-        }}>
+        <div className="overflow-hidden py-4 mb-8">
           <motion.div
-            style={{ display: "flex", gap: "1rem", width: "max-content" }}
+            className="flex gap-4 w-max"
             animate={{ x: ["0%", "-50%"] }}
             transition={{ duration: 40, ease: "linear", repeat: Infinity }}
           >
             {[...skillsWithIcons, ...skillsWithIcons].map((skill, index) => (
-              <div key={index} style={{ 
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "center",
-                justifyContent: "center",
-                gap: "0.5rem",
-                padding: "1rem",
-                background: "rgba(255,255,255,0.05)",
-                borderRadius: "0.75rem",
-                border: "1px solid rgba(255,255,255,0.1)",
-                minWidth: "120px"
-              }}>
-                <div style={{ width: "40px", height: "40px", position: "relative" }}>
-                  <Image src={skill.src} alt={skill.name} fill style={{ objectFit: "contain" }} />
+              <div key={index} className="flex flex-col items-center justify-center gap-3 p-4 bg-white/5 rounded-xl border border-white/10 min-w-[100px] md:min-w-[120px]">
+                <div className="w-8 h-8 md:w-10 md:h-10 relative">
+                  <Image src={skill.src} alt={skill.name} fill className="object-contain" />
                 </div>
-                <span style={{ 
-                  fontSize: "0.9rem", 
-                  fontWeight: "600", 
-                  color: "var(--text-main)",
-                  whiteSpace: "nowrap"
-                }}>
+                <span className="text-sm md:text-base font-semibold text-white whitespace-nowrap">
                   {skill.name}
                 </span>
               </div>
@@ -86,10 +65,10 @@ export default function AboutSection() {
           </motion.div>
         </div>
 
-        <h3 className="text-emerald-300" style={{ fontSize: "1.5rem", fontWeight: "700", marginBottom: "1.5rem", textAlign: "center" }}>What I Do</h3>
-        <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
+        <h3 className="text-xl md:text-2xl font-bold mb-6 text-emerald-300 text-center">What I Do</h3>
+        <div className="grid gap-4 md:grid-cols-2">
           {services.map((service, index) => (
-            <motion.div key={index} className="glass-card" style={{ padding: "1rem" }}>
+            <motion.div key={index} className="glass-card p-4">
               ⚡ {service}
             </motion.div>
           ))}

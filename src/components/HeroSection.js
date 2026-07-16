@@ -174,15 +174,7 @@ export default function HeroSection() {
         </div>
 
         {/* Right Side: Image Slider */}
-        <motion.div {...fadeUp(0.5)} className="order-1 md:order-2" style={{ 
-          position: "relative",
-          width: "300px",
-          height: "300px",
-          borderRadius: "50%",
-          overflow: "hidden",
-          margin: "0 auto",
-          border: "4px solid var(--accent-color)"
-        }}>
+        <motion.div {...fadeUp(0.5)} className="order-1 md:order-2 relative w-[250px] h-[250px] md:w-[300px] md:h-[300px] rounded-full overflow-hidden mx-auto border-4 border-solid border-[var(--accent-color)]">
           <AnimatePresence mode='wait'>
             <motion.div
               key={currentImageIndex}
@@ -190,13 +182,13 @@ export default function HeroSection() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.5 }}
-              style={{ position: 'absolute', width: '100%', height: '100%' }}
+              className="absolute w-full h-full"
             >
               <Image 
                 src={images[currentImageIndex]} 
                 alt="Shohan Md Mizanur Rahman"
                 fill
-                style={{ objectFit: "cover" }}
+                className="object-cover"
               />
             </motion.div>
           </AnimatePresence>

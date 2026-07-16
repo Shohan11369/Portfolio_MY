@@ -46,128 +46,43 @@ const reasons = [
   },
 ];
 
-const stats = [
-  { value: "30+", label: "Projects Shipped" },
-  { value: "99%", label: "Client Satisfaction" },
-  { value: "3+", label: "Years Experience" },
-  { value: "15+", label: "Technologies" },
-];
-
 export default function WhyChooseMeSection() {
   return (
     <section
       id="why-choose-me"
-      style={{
-        padding: "6rem 1.5rem",
-        position: "relative",
-      }}
+      className="py-16 px-4 md:py-24 md:px-6 relative"
     >
       {/* Glow accent */}
       <div
-        style={{
-          position: "absolute",
-          top: "50%",
-          left: "50%",
-          width: 700,
-          height: 400,
-          background: "radial-gradient(ellipse, rgba(139,92,246,0.08) 0%, transparent 70%)",
-          transform: "translate(-50%, -50%)",
-          pointerEvents: "none",
-        }}
+        className="absolute top-1/2 left-1/2 w-[300px] md:w-[700px] h-[200px] md:h-[400px] bg-purple-500/[0.08] blur-3xl -translate-x-1/2 -translate-y-1/2 pointer-events-none"
         aria-hidden="true"
       />
 
-      <div style={{ maxWidth: 1200, margin: "0 auto", position: "relative" }}>
+      <div className="max-w-[1200px] mx-auto relative">
         {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          style={{ textAlign: "center", marginBottom: "4rem" }}
+          className="text-center mb-12 md:mb-20"
         >
           <span
-            style={{
-              display: "inline-block",
-              padding: "0.3rem 1rem",
-              borderRadius: 999,
-              background: "rgba(139,92,246,0.1)",
-              border: "1px solid rgba(139,92,246,0.3)",
-              color: "#c4b5fd",
-              fontSize: "0.8rem",
-              fontWeight: 700,
-              letterSpacing: "0.1em",
-              textTransform: "uppercase",
-              marginBottom: "1rem",
-            }}
+            className="inline-block px-4 py-1 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-200 text-xs font-bold tracking-widest uppercase mb-4"
           >
             Why Work With Me
           </span>
-          <h2 className="section-title">
+          <h2 className="text-3xl md:text-5xl font-extrabold mb-4">
             The Difference That <span className="gradient-text">Matters</span>
           </h2>
-          <p className="section-subtitle">
+          <p className="text-gray-400 text-lg md:text-xl">
             Not just another developer — a partner who cares about your success.
           </p>
         </motion.div>
 
-        {/* Stats Bar */}
-        {/* <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))",
-            gap: "1px",
-            background: "rgba(255,255,255,0.06)",
-            borderRadius: "1rem",
-            overflow: "hidden",
-            marginBottom: "3rem",
-            border: "1px solid rgba(255,255,255,0.06)",
-          }}
-        >
-          {stats.map((s, i) => (
-            <motion.div
-              key={s.label}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: i * 0.1 }}
-              style={{
-                textAlign: "center",
-                padding: "1.75rem 1rem",
-                background: "rgba(10,10,15,0.6)",
-              }}
-            >
-              <div
-                style={{
-                  fontSize: "2rem",
-                  fontWeight: 900,
-                  background: "linear-gradient(135deg, #8b5cf6, #ec4899)",
-                  WebkitBackgroundClip: "text",
-                  WebkitTextFillColor: "transparent",
-                  backgroundClip: "text",
-                  marginBottom: "0.25rem",
-                }}
-              >
-                {s.value}
-              </div>
-              <div style={{ fontSize: "0.82rem", color: "var(--text-secondary)", fontWeight: 500 }}>
-                {s.label}
-              </div>
-            </motion.div>
-          ))}
-        </motion.div> */}
-
         {/* Cards Grid */}
         <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))",
-            gap: "1.25rem",
-          }}
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
         >
           {reasons.map((r, i) => (
             <motion.div
@@ -176,43 +91,26 @@ export default function WhyChooseMeSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.55, delay: i * 0.08, ease: [0.4, 0, 0.2, 1] }}
-              className="glass-card"
-              style={{ padding: "1.75rem" }}
+              className="glass-card p-6"
             >
               {/* Icon */}
               <div
+                className="w-12 h-12 rounded-xl flex items-center justify-center text-2xl mb-4"
                 style={{
-                  width: 48,
-                  height: 48,
-                  borderRadius: "0.875rem",
                   background: `${r.color}18`,
                   border: `1px solid ${r.color}33`,
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  fontSize: "1.5rem",
-                  marginBottom: "1rem",
                 }}
               >
                 {r.icon}
               </div>
 
               <h3
-                style={{
-                  fontSize: "1rem",
-                  fontWeight: 700,
-                  marginBottom: "0.5rem",
-                  color: "var(--text-primary)",
-                }}
+                className="text-lg font-bold mb-2 text-white"
               >
                 {r.title}
               </h3>
               <p
-                style={{
-                  fontSize: "0.875rem",
-                  lineHeight: 1.7,
-                  color: "var(--text-secondary)",
-                }}
+                className="text-sm leading-relaxed text-gray-400"
               >
                 {r.description}
               </p>
