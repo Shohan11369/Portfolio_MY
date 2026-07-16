@@ -57,7 +57,7 @@ export default function NavBar() {
             </a>
         </div>
 
-        <button className="md:hidden flex" onClick={() => setMenuOpen(!menuOpen)} style={{ background: "none", border: "none", color: "#FFFFFF", fontSize: "1.5rem" }}>
+        <button className="block md:hidden" onClick={() => setMenuOpen(!menuOpen)} style={{ background: "none", border: "none", color: "#FFFFFF", fontSize: "1.5rem" }}>
           ☰
         </button>
       </header>

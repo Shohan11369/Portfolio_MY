@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 export default function ExperienceSection() {
   return (
     <section id="experience">
-      <h2 className="section-title gradient-text">Experience</h2>
+      <h2 className="section-title text-emerald-400 text-xl mb-2">Experience</h2>
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}

@@ -108,9 +108,9 @@ export default function ContactSection() {
             
             {/* Contact Details */}
             <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem", marginBottom: "1rem" }}>
-              <p style={{ color: "var(--text-secondary)" }}>📧 email@example.com</p>
-              <p style={{ color: "var(--text-secondary)" }}>📞 +123 456 7890</p>
-              <p style={{ color: "var(--text-secondary)" }}>📍 City, Country</p>
+              <p style={{ color: "var(--text-secondary)" }}>📧 sarkershohan346@gmail.com</p>
+              <p style={{ color: "var(--text-secondary)" }}>📞 +601126631075</p>
+              <p style={{ color: "var(--text-secondary)" }}>📍 Petaling Jaya, Malaysia</p>
             </div>
 
             <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>

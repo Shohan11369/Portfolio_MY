@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 export default function EducationSection() {
   return (
     <section id="education">
-      <h2 className="section-title gradient-text">Education</h2>
+      <h2 className="section-title text-emerald-400 text-xl mb-2">Education</h2>
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
