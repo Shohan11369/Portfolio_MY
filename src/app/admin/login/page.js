@@ -6,8 +6,13 @@ import { motion } from 'framer-motion';
 export default function AdminLogin() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const [isForgotPassword, setIsForgotPassword] = useState(false);
+  const [resetCode, setResetCode] = useState('');
+  const [newPassword, setNewPassword] = useState('');
+  const [resetStage, setResetStage] = useState('request'); // 'request' | 'verify'
   const router = useRouter();
 
   const handleLogin = async (e) => {
@@ -29,6 +34,54 @@ export default function AdminLogin() {
       setLoading(false);
     }
   };
+
+  const handleForgotPassword = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+    setError('');
+    
+    const res = await fetch('/api/auth/forgot-password', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email }),
+    });
+
+    if (res.ok) {
+      alert('Reset code sent to your email!');
+      setResetStage('verify');
+    } else {
+      setError('Failed to send reset code.');
+    }
+    setLoading(false);
+  };
+
+  const handleResetPassword = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+    setError('');
+    
+    const res = await fetch('/api/auth/reset-password', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, code: resetCode, newPassword }),
+    });
+
+    if (res.ok) {
+      alert('Password reset successfully!');
+      setIsForgotPassword(false);
+      setResetStage('request');
+    } else {
+      setError('Invalid code or failed to reset password.');
+    }
+    setLoading(false);
+  };
+
+  // ... UI Rendering ...
+  // Inside the form onSubmit:
+  // onSubmit={isForgotPassword ? (resetStage === 'request' ? handleForgotPassword : handleResetPassword) : handleLogin}
+
+  // Inside the form (add inputs for code/newPassword based on resetStage)
+
 
   const inputStyle = {
     width: '100%',
@@ -76,17 +129,17 @@ export default function AdminLogin() {
               boxShadow: '0 0 30px rgba(139,92,246,0.4)',
             }}
           >
-            🔐
+            {isForgotPassword ? '✉' : '🔐'}
           </div>
           <h1 style={{ fontSize: '1.5rem', fontWeight: 800, marginBottom: '0.35rem' }}>
-            Admin Login
+            {isForgotPassword ? 'Reset Password' : 'Admin Login'}
           </h1>
           <p style={{ color: 'var(--text-secondary)', fontSize: '0.875rem' }}>
-            Sign in to manage your portfolio
+            {isForgotPassword ? 'Enter your email to receive a reset code' : 'Sign in to manage your portfolio'}
           </p>
         </div>
 
-        <form onSubmit={handleLogin} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+        <form onSubmit={isForgotPassword ? (resetStage === 'request' ? handleForgotPassword : handleResetPassword) : handleLogin} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
           <div>
             <label htmlFor="admin-email" style={labelStyle}>Email</label>
             <input
@@ -97,25 +150,71 @@ export default function AdminLogin() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               style={inputStyle}
-              onFocus={(e) => { e.target.style.borderColor = 'rgba(139,92,246,0.6)'; e.target.style.boxShadow = '0 0 0 3px rgba(139,92,246,0.12)'; }}
-              onBlur={(e) => { e.target.style.borderColor = 'rgba(255,255,255,0.1)'; e.target.style.boxShadow = 'none'; }}
             />
           </div>
 
-          <div>
-            <label htmlFor="admin-password" style={labelStyle}>Password</label>
-            <input
-              id="admin-password"
-              type="password"
-              required
-              placeholder="••••••••"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              style={inputStyle}
-              onFocus={(e) => { e.target.style.borderColor = 'rgba(139,92,246,0.6)'; e.target.style.boxShadow = '0 0 0 3px rgba(139,92,246,0.12)'; }}
-              onBlur={(e) => { e.target.style.borderColor = 'rgba(255,255,255,0.1)'; e.target.style.boxShadow = 'none'; }}
-            />
-          </div>
+          {!isForgotPassword && (
+            <div>
+              <label htmlFor="admin-password" style={labelStyle}>Password</label>
+              <div style={{ position: 'relative' }}>
+                <input
+                  id="admin-password"
+                  type={showPassword ? 'text' : 'password'}
+                  required
+                  placeholder="••••••••"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  style={inputStyle}
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  style={{
+                    position: 'absolute',
+                    right: '1rem',
+                    top: '50%',
+                    transform: 'translateY(-50%)',
+                    background: 'none',
+                    border: 'none',
+                    color: 'var(--text-muted)',
+                    cursor: 'pointer',
+                    fontSize: '0.8rem',
+                  }}
+                >
+                  {showPassword ? 'Hide' : 'Show'}
+                </button>
+              </div>
+            </div>
+          )}
+
+          {isForgotPassword && resetStage === 'verify' && (
+            <>
+              <div>
+                <label htmlFor="reset-code" style={labelStyle}>Reset Code</label>
+                <input
+                  id="reset-code"
+                  type="text"
+                  required
+                  placeholder="123456"
+                  value={resetCode}
+                  onChange={(e) => setResetCode(e.target.value)}
+                  style={inputStyle}
+                />
+              </div>
+              <div>
+                <label htmlFor="new-password" style={labelStyle}>New Password</label>
+                <input
+                  id="new-password"
+                  type="password"
+                  required
+                  placeholder="••••••••"
+                  value={newPassword}
+                  onChange={(e) => setNewPassword(e.target.value)}
+                  style={inputStyle}
+                />
+              </div>
+            </>
+          )}
 
           {error && (
             <motion.p
@@ -135,18 +234,21 @@ export default function AdminLogin() {
           )}
 
           <button
-            id="admin-login-btn"
             type="submit"
             className="btn-gradient"
             disabled={loading}
             style={{ marginTop: '0.5rem', width: '100%', justifyContent: 'center' }}
           >
-            {loading ? 'Signing in…' : 'Sign In →'}
+            {loading ? 'Processing…' : isForgotPassword ? (resetStage === 'request' ? 'Send Reset Code →' : 'Reset Password →') : 'Sign In →'}
           </button>
         </form>
 
         <p style={{ textAlign: 'center', marginTop: '1.25rem', fontSize: '0.8rem', color: 'var(--text-muted)' }}>
-          <a href="/" style={{ color: '#c4b5fd', textDecoration: 'none' }}>← Back to portfolio</a>
+          {isForgotPassword ? (
+            <button onClick={() => setIsForgotPassword(false)} style={{ background: 'none', border: 'none', color: '#c4b5fd', cursor: 'pointer' }}>← Back to login</button>
+          ) : (
+            <button onClick={() => setIsForgotPassword(true)} style={{ background: 'none', border: 'none', color: '#c4b5fd', cursor: 'pointer' }}>Forgot password?</button>
+          )}
         </p>
       </motion.div>
     </div>

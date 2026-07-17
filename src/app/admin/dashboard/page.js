@@ -79,20 +79,26 @@ export default function AdminDashboard() {
 
   const handleSave = async (e) => {
     e.preventDefault();
+    console.log('handleSave called. File state:', file);
+    console.log('handleSave called. Form state:', form);
     setSaving(true);
     const parsedTech = Array.isArray(form.tech) 
       ? form.tech 
       : form.tech.split(',').map((t) => t.trim()).filter(Boolean);
 
     let imageUrl = form.imageUrl;
+    
+    // Client-side conversion to Base64
     if (file) {
-      const formData = new FormData();
-      formData.append('file', file);
-      const res = await fetch('/api/upload', { method: 'POST', body: formData });
-      if (res.ok) {
-        const data = await res.json();
-        imageUrl = data.url;
-      }
+      console.log('Processing file for Base64 conversion:', file.name);
+      imageUrl = await new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onloadend = () => resolve(reader.result);
+        reader.readAsDataURL(file);
+      });
+      console.log('Base64 conversion complete.');
+    } else {
+      console.log('No file to process. Current imageUrl:', imageUrl);
     }
 
     const payload = {
@@ -100,6 +106,9 @@ export default function AdminDashboard() {
       imageUrl,
       tech: parsedTech,
     };
+    
+    console.log('Payload prepared:', payload);
+
 
     if (editingId) {
       // Edit / Update mode

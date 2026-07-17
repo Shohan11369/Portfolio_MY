@@ -1,5 +1,3 @@
-import { writeFile } from 'fs/promises';
-import path from 'path';
 import { getIronSession } from 'iron-session';
 import { sessionOptions } from '@/lib/session';
 
@@ -28,11 +26,8 @@ export async function POST(req) {
   const bytes = await file.arrayBuffer();
   const buffer = Buffer.from(bytes);
 
-  // Generate unique filename
-  const filename = `${Date.now()}-${file.name.replace(/\s+/g, '-')}`;
-  const filepath = path.join(process.cwd(), 'public/uploads', filename);
+  // Convert buffer to Base64 string
+  const base64String = `data:${file.type};base64,${buffer.toString('base64')}`;
 
-  await writeFile(filepath, buffer);
-
-  return Response.json({ url: `/uploads/${filename}` });
+  return Response.json({ url: base64String });
 }
