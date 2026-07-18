@@ -39,7 +39,7 @@ export default function AboutSection() {
           className="glass-card p-6 md:p-8 mb-8"
         >
           <p className="text-lg md:text-xl text-white leading-relaxed">
-            I am a Full Stack Web Developer specializing in React, Next.js, Node.js, Express.js, and MongoDB. I enjoy creating responsive web applications, solving problems, and learning new technologies including AI Engineering and modern cloud tools.
+            I am a final-semester Bachelor of Information Technology (BIT) student at Lincoln University College, Malaysia, and a Full Stack Web Developer specializing in React, Next.js, Node.js, Express.js, and MongoDB. I have a passion for building responsive, user-friendly web applications and solving real-world problems through technology. I continuously explore modern technologies, including AI Engineering, Generative AI, and cloud tools, to enhance my skills and create impactful solutions.
           </p>
         </motion.div>
 

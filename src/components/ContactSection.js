@@ -3,8 +3,8 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 
 const socials = [
-  { label: "GitHub", icon: "⌥", href: "https://github.com/" },
-  { label: "LinkedIn", icon: "in", href: "https://linkedin.com/" },
+  { label: "GitHub", icon: "⌥", href: "https://github.com/Shohan11369" },
+  { label: "LinkedIn", icon: "in", href: "https://www.linkedin.com/in/shohanmdmizanurrahmandeveloper" },
   { label: "Twitter", icon: "𝕏", href: "https://twitter.com/" },
 ];
 
@@ -59,7 +59,7 @@ export default function ContactSection() {
         </motion.div>
 
         {/* Two-Column Grid */}
-        <div style={{ display: "grid", gridTemplateColumns: "1fr", gap: "3rem", alignItems: "start" }} className="md:grid-cols-2">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
           
           {/* Left: Message Form */}
           <motion.div
@@ -73,7 +73,11 @@ export default function ContactSection() {
                // ... success state remains same, but need to wrap it
                <div style={{ textAlign: "center", padding: "2rem 0" }}>
                   <div style={{ fontSize: "3.5rem", marginBottom: "1rem" }}>🎉</div>
-                  <h3 style={{ fontSize: "1.3rem", fontWeight: 700 }}>Message Sent!</h3>
+                  <h3 style={{ fontSize: "1.3rem", fontWeight: 700 }}>Message Received!</h3>
+                  <p style={{ color: "var(--text-secondary)", marginTop: "0.5rem", marginBottom: "1.5rem" }}>Thanks for reaching out. I'll get back to you as soon as possible.</p>
+                  <button onClick={() => setStatus("idle")} className="btn-outline">
+                    Send Another Message
+                  </button>
                </div>
             ) : (
               <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
@@ -107,10 +111,10 @@ export default function ContactSection() {
             <h3 style={{ fontSize: "1.5rem", fontWeight: 700 }}>Connect with me</h3>
             
             {/* Contact Details */}
-            <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem", marginBottom: "1rem" }}>
-              <p style={{ color: "var(--text-secondary)" }}>📧 sarkershohan346@gmail.com</p>
-              <p style={{ color: "var(--text-secondary)" }}>📞 +601126631075</p>
-              <p style={{ color: "var(--text-secondary)" }}>📍 Petaling Jaya, Malaysia</p>
+            <div className="flex flex-col md:flex-row flex-wrap gap-4 mb-4">
+              <a href="mailto:sarkershohan346@gmail.com" className="whitespace-nowrap hover:text-white transition-colors" style={{ color: "var(--text-secondary)" }}>📧 sarkershohan346@gmail.com</a>
+              <a href="tel:+601126631075" className="whitespace-nowrap hover:text-white transition-colors" style={{ color: "var(--text-secondary)" }}>📞 +601126631075</a>
+              <p className="whitespace-nowrap" style={{ color: "var(--text-secondary)" }}>📍 Petaling Jaya, Malaysia</p>
             </div>
 
             <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>

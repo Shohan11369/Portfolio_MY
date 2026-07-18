@@ -7,7 +7,7 @@ import EducationSection from "@/components/EducationSection";
 import ContactSection from "@/components/ContactSection";
 
 export const metadata = {
-  title: "MyPortfolio — Full-Stack Developer",
+  title: "Shohan — Full-Stack Developer",
   description:
     "Explore my work, skills and passion for building great web experiences.",
 };

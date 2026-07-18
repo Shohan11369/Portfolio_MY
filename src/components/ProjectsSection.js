@@ -212,6 +212,7 @@ export default function ProjectsSection({ limit }) {
   const [projects, setProjects] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [searchTerm, setSearchTerm] = useState("");
 
   useEffect(() => {
     fetch("/api/projects")
@@ -230,7 +231,15 @@ export default function ProjectsSection({ limit }) {
       });
   }, []);
 
-  const displayedProjects = limit ? projects.slice(0, limit) : projects;
+  const filteredProjects = projects.filter(
+    (p) =>
+      p.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      (p.tech && p.tech.some((t) => t.toLowerCase().includes(searchTerm.toLowerCase())))
+  );
+
+  const displayedProjects = limit 
+    ? filteredProjects.slice(0, limit) 
+    : filteredProjects;
 
   return (
     <section
@@ -271,6 +280,34 @@ export default function ProjectsSection({ limit }) {
           </p>
         </motion.div>
 
+        {/* Search Filter */}
+        {!limit && (
+          <div style={{ display: "flex", gap: "0.5rem", marginBottom: "3rem", justifyContent: "center" }}>
+            <input
+              type="text"
+              placeholder="Search projects by title or tech..."
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              style={{
+                padding: "0.75rem 1rem",
+                borderRadius: "0.5rem",
+                background: "rgba(255,255,255,0.05)",
+                border: "1px solid rgba(255,255,255,0.1)",
+                color: "var(--text-primary)",
+                width: "100%",
+                maxWidth: "400px",
+              }}
+            />
+            <button
+              onClick={() => setSearchTerm("")}
+              className="btn-outline"
+              style={{ padding: "0.5rem 1rem" }}
+            >
+              Clear
+            </button>
+          </div>
+        )}
+
         {/* Grid */}
         {loading ? (
           <div
@@ -293,7 +330,7 @@ export default function ProjectsSection({ limit }) {
             <p style={{ fontSize: "2rem", marginBottom: "0.5rem" }}>😕</p>
             <p>{error}</p>
           </div>
-        ) : projects.length === 0 ? (
+        ) : filteredProjects.length === 0 ? (
           <div
             style={{
               textAlign: "center",
@@ -301,8 +338,9 @@ export default function ProjectsSection({ limit }) {
               color: "var(--text-secondary)",
             }}
           >
-            <p style={{ fontSize: "2rem", marginBottom: "0.5rem" }}>🚧</p>
-            <p>Projects coming soon — stay tuned!</p>
+            <p style={{ fontSize: "2rem", marginBottom: "0.5rem" }}>🔍</p>
+            <p>No projects found matching "{searchTerm}".</p>
+            <button onClick={() => setSearchTerm("")} style={{ color: "#8b5cf6", marginTop: "1rem", background: "none", border: "none", cursor: "pointer" }}>Clear search</button>
           </div>
         ) : (
           <div

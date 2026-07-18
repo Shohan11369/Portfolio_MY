@@ -7,9 +7,12 @@ import SmoothScroll from "@/components/SmoothScroll";
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
 export const metadata = {
-  title: "MyPortfolio — Full-Stack Developer",
+  title: "Shohan — Full-Stack Developer",
   description:
     "Explore my work, skills and passion for building great web experiences.",
+     icons: {
+    icon: "/fav-icon.jpg",
+  },
 };
 
 export default function RootLayout({ children }) {

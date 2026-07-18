@@ -76,19 +76,49 @@ export default function NavBar() {
 
       <AnimatePresence>
         {menuOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }}
-            style={{
-              position: "fixed", top: "70px", left: 0, right: 0, background: "#0d1224",
-              padding: "1rem", zIndex: 99, display: "flex", flexDirection: "column", gap: "1rem"
-            }}
-          >
-            {navLinks.map((link) => (
-              <a key={link.href} href={link.href} onClick={() => setMenuOpen(false)} style={{ color: "var(--text-main)", textDecoration: "none", padding: "0.5rem" }}>
-                {link.label}
-              </a>
-            ))}
-          </motion.div>
+          <>
+            {/* Overlay to handle closing on click outside */}
+            <div
+              style={{
+                position: "fixed",
+                top: "70px",
+                bottom: 0,
+                left: 0,
+                right: 0,
+                zIndex: 98,
+                background: "transparent",
+              }}
+              onClick={() => setMenuOpen(false)}
+            />
+            <motion.div
+              initial={{ opacity: 0, y: -20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -20 }}
+              style={{
+                position: "fixed",
+                top: "70px",
+                left: 0,
+                right: 0,
+                background: "#0d1224",
+                padding: "1rem",
+                zIndex: 99,
+                display: "flex",
+                flexDirection: "column",
+                gap: "1rem",
+              }}
+            >
+              {navLinks.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setMenuOpen(false)}
+                  style={{ color: "var(--text-main)", textDecoration: "none", padding: "0.5rem" }}
+                >
+                  {link.label}
+                </a>
+              ))}
+            </motion.div>
+          </>
         )}
       </AnimatePresence>
     </>
