@@ -16,7 +16,21 @@ export async function POST(req) {
   try {
     const client = await clientPromise;
     const db = client.db('portfolio');
-    const project = await req.json();
+    const formData = await req.formData();
+
+    const project = {};
+    for (const [key, value] of formData.entries()) {
+      if (key === 'tech') {
+        try {
+          project[key] = JSON.parse(value);
+        } catch {
+          project[key] = value;
+        }
+      } else {
+        project[key] = value;
+      }
+    }
+
     const result = await db.collection('projects').insertOne(project);
     return Response.json(result, { status: 201 });
   } catch (err) {
