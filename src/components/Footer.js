@@ -1,4 +1,6 @@
 'use client';
+import { FaGithub, FaLinkedin } from "react-icons/fa";
+
 export default function Footer() {
   const year = new Date().getFullYear();
 
@@ -42,6 +44,30 @@ export default function Footer() {
           <span style={{ color: "var(--accent-color)" }}>&lt;</span>
           Shohan
           <span style={{ color: "var(--accent-color)" }}> /&gt;</span>
+        </div>
+
+        {/* Social Links */}
+        <div style={{ display: "flex", gap: "1.5rem", marginBottom: "0.5rem" }}>
+          <a
+            href="https://github.com/Shohan11369"
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{ color: "var(--text-muted)", fontSize: "1.5rem", transition: "color 0.2s" }}
+            onMouseEnter={(e) => (e.currentTarget.style.color = "#c4b5fd")}
+            onMouseLeave={(e) => (e.currentTarget.style.color = "var(--text-muted)")}
+          >
+            <FaGithub />
+          </a>
+          <a
+            href="https://www.linkedin.com/in/shohanmdmizanurrahmandeveloper"
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{ color: "var(--text-muted)", fontSize: "1.5rem", transition: "color 0.2s" }}
+            onMouseEnter={(e) => (e.currentTarget.style.color = "#c4b5fd")}
+            onMouseLeave={(e) => (e.currentTarget.style.color = "var(--text-muted)")}
+          >
+            <FaLinkedin />
+          </a>
         </div>
 
         {/* Nav links */}

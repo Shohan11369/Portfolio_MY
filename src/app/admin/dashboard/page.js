@@ -191,6 +191,25 @@ export default function AdminDashboard() {
     setDeleteId(null);
   };
 
+  const [confirmDeleteId, setConfirmDeleteId] = useState(null);
+
+  const handleDeleteMessage = async (id) => {
+    // If we're already in 'confirm' mode, perform the delete
+    if (confirmDeleteId === id) {
+      setConfirmDeleteId(null);
+      const res = await fetch(`/api/contact?id=${id}`, { method: 'DELETE' });
+      if (res.ok) {
+        setMessages((m) => m.filter((msg) => msg._id !== id));
+        showToast('Message deleted.');
+      } else {
+        showToast('Delete failed.', 'error');
+      }
+    } else {
+      // Otherwise, set the state to show the confirm button
+      setConfirmDeleteId(id);
+    }
+  };
+
   const handleLogout = async () => {
     await fetch('/api/auth/logout', { method: 'POST' });
     router.push('/admin/login');
@@ -374,10 +393,36 @@ export default function AdminDashboard() {
           <h2 style={{ fontSize: '1.1rem', fontWeight: 700, marginBottom: '1rem' }}>✉ Messages ({messages.length})</h2>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
             {messages.map((m, i) => (
-              <div key={m._id || i} className="glass-card" style={{ padding: '1.25rem' }}>
+              <div key={m._id || i} className="glass-card" style={{ padding: '1.25rem', position: 'relative' }}>
                 <div style={{ fontWeight: 700 }}>{m.name} <span style={{ color: 'var(--text-muted)', fontSize: '0.8rem' }}>({m.email})</span></div>
                 <p style={{ marginTop: '0.5rem', color: 'var(--text-secondary)' }}>{m.message}</p>
-                <div style={{ marginTop: '0.5rem', fontSize: '0.75rem', color: 'var(--text-muted)' }}>{new Date(m.createdAt).toLocaleString()}</div>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '0.5rem' }}>
+                  <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{new Date(m.createdAt).toLocaleString()}</div>
+                  {confirmDeleteId === m._id ? (
+                    <div style={{ display: 'flex', gap: '0.5rem' }}>
+                      <button 
+                        onClick={() => handleDeleteMessage(m._id)}
+                        className="btn-gradient"
+                        style={{ padding: '0.2rem 0.5rem', cursor: 'pointer', fontSize: '0.75rem', fontWeight: 600, border: 'none' }}
+                      >
+                        Confirm
+                      </button>
+                      <button 
+                        onClick={() => setConfirmDeleteId(null)}
+                        style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', color: '#fff', borderRadius: '0.5rem', padding: '0.2rem 0.5rem', cursor: 'pointer', fontSize: '0.75rem', fontWeight: 600 }}
+                      >
+                        Cancel
+                      </button>
+                    </div>
+                  ) : (
+                    <button 
+                      onClick={() => setConfirmDeleteId(m._id)}
+                      style={{ background: 'rgba(248,113,113,0.08)', border: '1px solid rgba(248,113,113,0.2)', color: '#f87171', borderRadius: '0.5rem', padding: '0.2rem 0.5rem', cursor: 'pointer', fontSize: '0.75rem', fontWeight: 600 }}
+                    >
+                      Delete
+                    </button>
+                  )}
+                </div>
               </div>
             ))}
           </div>

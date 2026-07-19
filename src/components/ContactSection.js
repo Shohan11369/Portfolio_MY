@@ -1,10 +1,12 @@
 'use client';
 import { useState } from "react";
 import { motion } from "framer-motion";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
 
 const socials = [
-  { label: "GitHub", icon: "⌥", href: "https://github.com/Shohan11369" },
-  { label: "LinkedIn", icon: "in", href: "https://www.linkedin.com/in/shohanmdmizanurrahmandeveloper" },
+  { label: "GitHub", icon: <FaGithub />, href: "https://github.com/Shohan11369" },
+  { label: "LinkedIn", icon: <FaLinkedin />, href: "https://www.linkedin.com/in/shohanmdmizanurrahmandeveloper" },
+  // Keep Twitter for now, maybe find an icon for it later if needed, but not requested.
   { label: "Twitter", icon: "𝕏", href: "https://twitter.com/" },
 ];
 
@@ -70,7 +72,6 @@ export default function ContactSection() {
             style={{ padding: "2.5rem" }}
           >
             {status === "success" ? (
-               // ... success state remains same, but need to wrap it
                <div style={{ textAlign: "center", padding: "2rem 0" }}>
                   <div style={{ fontSize: "3.5rem", marginBottom: "1rem" }}>🎉</div>
                   <h3 style={{ fontSize: "1.3rem", fontWeight: 700 }}>Message Received!</h3>
@@ -81,7 +82,6 @@ export default function ContactSection() {
                </div>
             ) : (
               <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
-                {/* Form fields here */}
                 <div>
                   <label style={labelStyle}>Name</label>
                   <input name="name" type="text" required placeholder="John Doe" value={form.name} onChange={handleChange} style={inputStyle} />
@@ -123,7 +123,7 @@ export default function ContactSection() {
                   display: "flex", alignItems: "center", gap: "1rem", padding: "1rem",
                   background: "rgba(255,255,255,0.04)", borderRadius: "0.75rem", textDecoration: "none", color: "var(--text-main)"
                 }}>
-                  <div style={{ width: 40, height: 40, display: "flex", alignItems: "center", justifyContent: "center", background: "rgba(139,92,246,0.1)", borderRadius: "0.5rem" }}>
+                  <div style={{ width: 40, height: 40, display: "flex", alignItems: "center", justifyContent: "center", background: "rgba(139,92,246,0.1)", borderRadius: "0.5rem", fontSize: "1.25rem" }}>
                     {s.icon}
                   </div>
                   <span>{s.label}</span>
